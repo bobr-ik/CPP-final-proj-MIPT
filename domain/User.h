@@ -1,5 +1,6 @@
-class User {
-    private:
-    std::string name;
+#include <string>
 
+class User {
+ private:
+  std::string name;
 };

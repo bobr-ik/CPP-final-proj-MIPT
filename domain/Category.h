@@ -5,9 +5,9 @@ class Category {
  private:
   int id;
   std::string name;
-
+  
+  static int nextId;
   static int generateId();
-  static void validateId(const int id);
   static void validateName(const std::string& name);
 
  public:

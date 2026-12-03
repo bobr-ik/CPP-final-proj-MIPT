@@ -1,10 +1,13 @@
 #pragma once
+#include <memory>
 #include <string>
+
+#include "./Category.h"
 
 class Item {
  private:
   int id;
-  int category_id;
+  std::shared_ptr<Category> category;
   double price;
   std::string name;
   std::string description;
@@ -14,14 +17,14 @@ class Item {
 
   static void validateName(const std::string& password);
   static void validatePrice(const double price);
+  static void validateCategory(std::shared_ptr<Category> category);
 
  public:
-  Item(std::string name, std::string description, int category_id, double price);
+  Item(std::string name, std::string description, std::shared_ptr<Category> category, double price);
 
   const int getId() const { return id; }
-  const int getCategoryId() const { return category_id; }
+  std::shared_ptr<Category> getCategory() const { return category; }
   const double getPrice() const { return price; }
   const std::string& getName() const { return name; }
   const std::string& getDescription() const { return description; }
 };
-

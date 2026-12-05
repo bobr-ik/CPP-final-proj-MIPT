@@ -71,7 +71,13 @@ class ConsoleUI {
  public:
   ConsoleUI(AuthService& auth_service, AdminService& admin_service, CartService& cart_service,
             OrderService& order_service, ReportService& report_service,
-            IItemRepository& item_repository);
+            IItemRepository& item_repository)
+      : auth_service_(auth_service),
+        admin_service_(admin_service),
+        cart_service_(cart_service),
+        order_service_(order_service),
+        item_repository_(item_repository),
+        report_service_(report_service) {}
 
   void run();
 };

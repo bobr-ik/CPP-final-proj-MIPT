@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -12,7 +13,7 @@ struct OrderItem {
   int64_t price_at_purchase;  // копейки
   int64_t price_after_discounts; 
 
-  int getTotalPrice() const { return quantity * price_after_discounts; }
+  int64_t getTotalPrice() const { return quantity * price_after_discounts; }
 };
 
 class Order {

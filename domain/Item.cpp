@@ -44,10 +44,6 @@ void Item::update(
   validateName(name);
   validatePrice(price);
 
-  if (category_id <= 0) {
-    throw std::invalid_argument("Invalid category ID");
-  }
-
   name_ = name;
   description_ = description;
   category_id_ = category_id;

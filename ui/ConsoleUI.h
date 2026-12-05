@@ -9,6 +9,7 @@
 #include "../application/AuthService.h"
 #include "../application/CartService.h"
 #include "../application/OrderService.h"
+#include "../application/ReportService.h"
 
 class ConsoleUI {
  private:
@@ -16,6 +17,7 @@ class ConsoleUI {
   AdminService& admin_service_;
   CartService& cart_service_;
   OrderService& order_service_;
+  ReportService& report_service_;
   IItemRepository& item_repository_;
 
   bool running_ = true;
@@ -51,13 +53,31 @@ class ConsoleUI {
   void addCategory();
   void removeCategory();
 
+  void runDiscountMenu();
+
+  void addItemDiscount();
+  void addCategoryDiscount();
+  void addGlobalDiscount();
+  void removeDiscount();
+  void browseDiscounts();
+
+  void runReportMenu();
+
+  void showTotalRevenue();
+  void showTotalOrdersCount();
+  void showItemsSoldCount();
+  void showCategorySalesCount();
+
  public:
-  ConsoleUI(
-    AuthService& auth_service,
-    AdminService& admin_service,
-    CartService& cart_service,
-    OrderService& order_service,
-    IItemRepository& item_repository);
+  ConsoleUI(AuthService& auth_service, AdminService& admin_service, CartService& cart_service,
+            OrderService& order_service, ReportService& report_service,
+            IItemRepository& item_repository)
+      : auth_service_(auth_service),
+        admin_service_(admin_service),
+        cart_service_(cart_service),
+        order_service_(order_service),
+        item_repository_(item_repository),
+        report_service_(report_service) {}
 
   void run();
 };

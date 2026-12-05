@@ -14,9 +14,6 @@ class GlobalDiscount : public IDiscount {
   int usage_count_ = 0;
   int discount_percent_;
 
-  static int next_id_;
-  static int generateId();
-
   void validatePromo(const std::string& promo);
   void validateUsageLimit(int usage_limit);
   void validateDiscountPercent(int discount_percent);
@@ -27,8 +24,11 @@ class GlobalDiscount : public IDiscount {
   virtual void useDiscount(std::vector<OrderItem>& order_items) const override;
 
   int getId() const override { return id_; }
-  const std::string& getPromo() const { return promo_; }
-  int getUsageLimit() const { return usage_limit_; }
+  const std::string& getPromo() const override { return promo_; }
+  int getUsageLimit() const override { return usage_limit_; }
+  int getUsageCount() const override { return usage_count_; }
+  int getDiscountPercent() const override { return discount_percent_; }
+  std::string getType() const override { return "Global"; }
 
   void registerUsage() override;
   bool canBeApplied() const override;

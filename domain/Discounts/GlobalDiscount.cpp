@@ -4,10 +4,6 @@
 
 #include <stdexcept>
 
-int GlobalDiscount::next_id_ = 1;
-
-int GlobalDiscount::generateId() { return next_id_++; }
-
 void GlobalDiscount::validatePromo(const std::string& promo) {
   if (promo.size() < 3 || promo.size() > 32) {
     throw std::invalid_argument("Promo must contain 3-32 characters");

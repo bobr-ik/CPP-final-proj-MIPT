@@ -32,4 +32,5 @@ User::User(std::string login, std::string pwd, Role role)
     : id_(generateId()), login_(std::move(login)), password_(std::move(pwd)), role_(role) {
   validateLogin(login_);
   validatePassword(password_);
+  validateRole(role_);
 }

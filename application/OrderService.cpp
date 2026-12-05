@@ -4,6 +4,8 @@
 #include <stdexcept>
 #include <utility>
 
+#include "ServerUtils.h"
+
 int OrderService::createOrder(int user_id) {
   std::optional<Cart> cart = cart_repository_.getByUserId(user_id);
 
@@ -14,14 +16,10 @@ int OrderService::createOrder(int user_id) {
   std::vector<OrderItem> order_items;
 
   for (const CartItem& cart_item : cart->getItems()) {
-    std::optional<Item> item = item_repository_.getById(cart_item.item_id);
+    Item item = getRequired(item_repository_, cart_item.item_id, "Item");
 
-    if (!item) {
-      throw std::invalid_argument("Item does not exist");
-    }
-
-    order_items.push_back(OrderItem{item->getId(), item->getName(), item->getCategory(),
-                                    cart_item.quantity, item->getPrice(), item->getPrice()});
+    order_items.push_back(OrderItem{item.getId(), item.getName(), item.getCategory(),
+                                    cart_item.quantity, item.getPrice(), item.getPrice()});
   }
 
   std::vector<std::shared_ptr<IDiscount>> applied_discounts;

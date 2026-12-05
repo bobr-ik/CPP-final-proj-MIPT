@@ -39,7 +39,10 @@ void Order::validateItems(const std::vector<OrderItem>& items) {
 }
 
 Order::Order(int user_id, std::vector<OrderItem> items)
-    : user_id_(user_id), items_(std::move(items)), status_(OrderStatus::CREATED) {
+    : id_(generateId()),
+      user_id_(user_id),
+      items_(std::move(items)),
+      status_(OrderStatus::CREATED) {
   validateItems(items_);
 }
 

@@ -19,17 +19,20 @@ class CategoryDiscount : public IDiscount {
   void validateUsageLimit(int usage_limit);
   void validateDiscountPercent(int discount_percent);
 
-  static int next_id_;
-  static int generateId();
-
  public:
   CategoryDiscount(std::string promo, int category_id, int usage_limit, int discount_percent);
 
   virtual void useDiscount(std::vector<OrderItem>& order_items) const override;
 
   int getId() const override { return id_; }
-  const std::string& getPromo() const { return promo_; }
-  int getUsageLimit() const { return usage_limit_; }
+  const std::string& getPromo() const override { return promo_; }
+  int getUsageLimit() const override { return usage_limit_; }
+
+  int getUsageCount() const override { return usage_count_; }
+  int getDiscountPercent() const override { return discount_percent_; }
+  std::string getType() const override { return "Category"; }
+
+  int getCategoryId() const { return category_id_; }
 
   void registerUsage() override;
   bool canBeApplied() const override;

@@ -3,7 +3,8 @@
 #include "CartService.h"
 
 #include <optional>
-#include <stdexcept>
+
+#include "ServerUtils.h"
 
 Cart CartService::getCart(int user_id) {
   std::optional<Cart> cart = cart_repository_.getByUserId(user_id);
@@ -18,9 +19,7 @@ Cart CartService::getCart(int user_id) {
 }
 
 void CartService::addItem(int user_id, int item_id, int quantity) {
-  if (!item_repository_.getById(item_id)) {
-    throw std::invalid_argument("No such item");
-  }
+  Item item = getRequired(item_repository_, item_id, "Item");
 
   Cart cart = getCart(user_id);
   cart.addItem(item_id, quantity);

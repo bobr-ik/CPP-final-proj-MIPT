@@ -15,16 +15,19 @@ class ItemDiscount : public IDiscount {
   int usage_count_ = 0;
   int discount_percent_;
 
+  static int next_id_;
+  static int generateId();
+
   void validatePromo(std::string promo);
   void validateUsageLimit(int usage_limit);
   void validateDiscountPercent(int discount_percent);
 
  public:
-  ItemDiscount(int id, std::string promo, int item_id, int usage_limit, int discount_percent);
+  ItemDiscount(std::string promo, int item_id, int usage_limit, int discount_percent);
 
   virtual int64_t calculateDiscount(const Order& order) const override;
 
-  int getId() const { return id_; }
+  int getId() const override { return id_; }
   const std::string& getPromo() const { return promo_; }
   int getUsageLimit() const { return usage_limit_; }
 

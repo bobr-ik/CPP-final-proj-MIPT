@@ -1,0 +1,39 @@
+#include "User.h"
+
+#include <stdexcept>
+
+int User::nextId = 1;
+
+int User::generateId() { return nextId++; }
+
+void User::validateLogin(const std::string& login) {
+  if (login.empty()) {
+    throw std::invalid_argument("Login cannot be empty");
+  }
+
+  if (login.size() < 3 || login.size() > 32) {
+    throw std::invalid_argument("Login must contain 3-32 characters");
+  }
+}
+
+void User::validatePassword(const std::string& password) {
+  if (password.size() < 8) {
+    throw std::invalid_argument("Password must contain at least 8 characters");
+  }
+}
+
+void User::validateRole(Role role) {
+  if (role != Role::ADMIN && role != Role::CUSTOMER) {
+    throw std::invalid_argument("Invalid user role");
+  }
+}
+
+User::User(std::string login, std::string password, Role role) {
+  validateLogin(login);
+  validatePassword(password);
+
+  id_ = generateId();
+  login_ = std::move(login);
+  password_ = std::move(password);
+  role_ = role;
+}

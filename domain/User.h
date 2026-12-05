@@ -15,6 +15,7 @@ class User {
 
   static void validateLogin(const std::string& login);
   static void validatePassword(const std::string& password);
+  static void validateRole(const Role role);
 
  public:
   User(std::string login, std::string pwd, Role role);

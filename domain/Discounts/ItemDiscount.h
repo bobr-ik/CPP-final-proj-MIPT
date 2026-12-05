@@ -15,9 +15,6 @@ class ItemDiscount : public IDiscount {
   int usage_count_ = 0;
   int discount_percent_;
 
-  static int next_id_;
-  static int generateId();
-
   void validatePromo(const std::string& promo);
   void validateUsageLimit(int usage_limit);
   void validateDiscountPercent(int discount_percent);

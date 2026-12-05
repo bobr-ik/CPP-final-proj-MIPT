@@ -302,12 +302,12 @@ void ConsoleUI::viewOrders() {
 
   switch (choice) {
     case 1:
-      order_service_.payOrder(order_id, current_user_->getId());
+      order_service_.payOrder(current_user_->getId(), order_id);
       std::cout << "Order paid\n";
       break;
 
     case 2:
-      order_service_.cancelOrder(order_id, current_user_->getId());
+      order_service_.payOrder(current_user_->getId(), order_id);
       std::cout << "Order cancelled\n";
       break;
 

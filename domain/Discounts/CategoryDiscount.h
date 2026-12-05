@@ -19,9 +19,6 @@ class CategoryDiscount : public IDiscount {
   void validateUsageLimit(int usage_limit);
   void validateDiscountPercent(int discount_percent);
 
-  static int next_id_;
-  static int generateId();
-
  public:
   CategoryDiscount(std::string promo, int category_id, int usage_limit, int discount_percent);
 

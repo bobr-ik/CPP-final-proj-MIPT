@@ -8,6 +8,6 @@ class ICartRepository {
   virtual ~ICartRepository() = default;
   virtual std::optional<Cart> getById(int id) const = 0;
   virtual std::optional<Cart> getByUserId(int user_id) const = 0;
-  virtual void save(const Cart& cart) = 0;
+  virtual void add(int user_id, int item_id, int quantity) = 0;
   virtual void remove(int id) = 0;
 };

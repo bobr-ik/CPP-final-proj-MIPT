@@ -9,9 +9,9 @@ class InMemoryCartRepository : public ICartRepository {
  public:
   std::optional<Cart> getById(int id) const override;
   std::optional<Cart> getByUserId(int user_id) const override;
-  void save(const Cart& cart) override;
+  void add(int user_id, int item_id, int quantity) override;
   void remove(int id) override;
-  
+
  private:
   std::vector<Cart> carts_;
 };

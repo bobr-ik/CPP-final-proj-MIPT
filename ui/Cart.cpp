@@ -1,7 +1,6 @@
-#pragma once
-
+#include <iostream>
 #include "ConsoleUI.h"
-#include "UItools.cpp"
+#include "UItools.h"
 
 void ConsoleUI::viewCart() {
   if (!current_user_) {
@@ -33,8 +32,7 @@ void ConsoleUI::viewCart() {
   }
 
   std::cout << "\n1. Change quantity\n"
-            << "2. Remove item\n"
-            << "3. Create order\n"
+            << "2. Remove item\n"\
             << "0. Return\n";
 
   int choice = readInt("Choose command: ");
@@ -56,13 +54,6 @@ void ConsoleUI::viewCart() {
       cart_service_.removeItem(current_user_->getId(), item_id);
 
       std::cout << "Item removed\n";
-      break;
-    }
-
-    case 3: {
-      int order_id = order_service_.createOrder(current_user_->getId());
-
-      std::cout << "Order created. ID: " << order_id << '\n';
       break;
     }
 

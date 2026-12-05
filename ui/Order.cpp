@@ -1,7 +1,7 @@
-#pragma once
+#include <iostream>
 
 #include "ConsoleUI.h"
-#include "UItools.cpp"
+#include "UItools.h"
 
 void ConsoleUI::viewOrders() {
   if (!current_user_) {
@@ -18,7 +18,12 @@ void ConsoleUI::viewOrders() {
   std::cout << "\n========== MY ORDERS ==========\n";
 
   for (const auto& order : orders) {
-    std::cout << "\nOrder ID: " << order.getId() << "\nTotal: ";
+    std::cout << "Order ID: " << order.getId() << '\n'
+              << "Status: " << statusToString(order.getOrderStatus()) << '\n'
+              << "Total: ";
+
+    printPrice(order.getTotalPrice());
+    std::cout << '\n';
 
     printPrice(order.getTotalPrice());
 
@@ -54,11 +59,41 @@ void ConsoleUI::viewOrders() {
       break;
 
     case 2:
-      order_service_.payOrder(current_user_->getId(), order_id);
+      order_service_.cancelOrder(current_user_->getId(), order_id);
       std::cout << "Order cancelled\n";
       break;
 
     default:
       std::cout << "Unknown command\n";
+  }
+}
+
+void ConsoleUI::formOrder() {
+  std::vector<std::string> promo_codes;
+
+  std::cout << "\nEnter promo codes one by one.\n"
+            << "Type DONE when finished.\n";
+
+  while (true) {
+    std::string promo = readString("Promo code: ");
+
+    if (promo == "DONE") {
+      break;
+    }
+
+    if (promo.empty()) {
+      continue;
+    }
+
+    promo_codes.push_back(promo);
+  }
+
+  try {
+    int order_id =
+        order_service_.createOrder(current_user_->getId(), promo_codes);
+
+    std::cout << "Order #" << order_id << " created successfully!\n";
+  } catch (const std::exception& e) {
+    std::cout << "Error: " << e.what() << '\n';
   }
 }

@@ -1,4 +1,5 @@
-#pragma once
+#include "UItools.h"
+
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
@@ -32,4 +33,17 @@ std::string readString(const std::string& prompt) {
   std::cout << prompt;
   std::getline(std::cin >> std::ws, value);
   return value;
+}
+
+std::string statusToString(OrderStatus status) {
+  switch (status) {
+    case OrderStatus::CREATED:
+      return "Created";
+    case OrderStatus::PAID:
+      return "Paid";
+    case OrderStatus::CANCELLED:
+      return "Cancelled";
+  }
+
+  return "Unknown";
 }

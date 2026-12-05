@@ -1,24 +1,30 @@
-#pragma once
+#include <iostream>
 
 #include "ConsoleUI.h"
-#include "UItools.cpp"
+#include "UItools.h"
 
 void ConsoleUI::login() {
   std::string login = readString("Login: ");
   std::string password = readString("Password: ");
 
-  current_user_ = auth_service_.authenticate(login, password);
+  auto user = auth_service_.authenticate(login, password);
 
-  if (current_user_) {
-    std::cout << "Welcome, " << current_user_->getLogin() << "!\n";
-  } else {
+  if (!user) {
     std::cout << "Invalid login or password\n";
+    return;
   }
+
+  current_user_ = *user;
+  menu_changed_ = true;
+
+  std::cout << "Welcome, " << current_user_->getLogin() << "!\n";
 }
 
 void ConsoleUI::logout() {
   current_user_.reset();
   std::cout << "Logged out\n";
+
+  menu_changed_ = true;
 }
 
 void ConsoleUI::registerUser() {
@@ -34,6 +40,7 @@ void ConsoleUI::registerUser() {
   User user = auth_service_.registerUser(login, password);
 
   current_user_ = user;
+  menu_changed_ = true;
 
   std::cout << "Registration successful!\n";
 }

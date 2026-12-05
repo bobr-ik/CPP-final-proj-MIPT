@@ -1,5 +1,3 @@
-#pragma once
-
 #include "AuthService.h"
 
 #include <optional>

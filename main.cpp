@@ -13,6 +13,8 @@
 #include "infrastructure/InMemoryOrderRepository.h"
 #include "infrastructure/InMemoryUserRepository.h"
 #include "ui/ConsoleUI.h"
+#include "mock/MockData.h"
+
 
 int main() {
   try {
@@ -32,10 +34,13 @@ int main() {
     OrderService order_service(cart_repository, item_repository, order_repository,
                                discount_repository);
 
-    ReportService report_service(
-    order_repository,
-    item_repository,
-    category_repository);
+    ReportService report_service(order_repository, item_repository, category_repository);
+
+    User admin("admin", "admin1234", Role::ADMIN);
+    user_repository.save(admin);
+
+    mockData(admin_service);
+    
 
     ConsoleUI ui(auth_service, admin_service, cart_service, order_service, report_service, item_repository);
 

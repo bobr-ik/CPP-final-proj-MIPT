@@ -22,7 +22,7 @@ class OrderService {
         order_repository_(order_repository),
         discount_repository_(discount_repository) {}
 
-  int createOrder(int user_id);
+  int createOrder(int user_id, const std::vector<std::string>& promo_codes = {});
 
   Order getOrder(int order_id) const;
   std::vector<Order> getUserOrders(int user_id) const;

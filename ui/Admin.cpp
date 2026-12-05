@@ -1,7 +1,6 @@
-#pragma once
-
+#include <iostream>
 #include "ConsoleUI.h"
-#include "UItools.cpp"
+#include "UItools.h"
 
 
 void ConsoleUI::addItem() {

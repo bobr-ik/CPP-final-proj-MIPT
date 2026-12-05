@@ -17,8 +17,8 @@ void User::validateLogin(const std::string& login) {
 }
 
 void User::validatePassword(const std::string& password) {
-  if (password.size() < 8) {
-    throw std::invalid_argument("Password must contain at least 8 characters");
+  if (password.size() < 4) {
+    throw std::invalid_argument("Password must contain at least 4 characters");
   }
 }
 

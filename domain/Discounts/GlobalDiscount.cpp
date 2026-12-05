@@ -1,5 +1,3 @@
-#pragma once
-
 #include "GlobalDiscount.h"
 
 #include <stdexcept>
@@ -23,8 +21,8 @@ void GlobalDiscount::validateDiscountPercent(int discount_percent) {
 GlobalDiscount::GlobalDiscount(std::string promo, int usage_limit, int discount_percent)
     : id_(generateId()),
       promo_(promo),
-      usage_count_(0),
       usage_limit_(usage_limit),
+      usage_count_(0),
       discount_percent_(discount_percent) {
   validateDiscountPercent(discount_percent);
   validateUsageLimit(usage_limit);

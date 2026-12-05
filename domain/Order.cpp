@@ -1,4 +1,3 @@
-#pragma once
 #include "Order.h"
 
 #include <cstdint>

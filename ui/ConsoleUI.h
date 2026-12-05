@@ -21,6 +21,7 @@ class ConsoleUI {
   IItemRepository& item_repository_;
 
   bool running_ = true;
+  bool menu_changed_ = false;
 
   std::optional<User> current_user_;
 
@@ -45,6 +46,7 @@ class ConsoleUI {
   void browseItems();
   void viewCart();
   void viewOrders();
+  void formOrder();
 
   // Администратор
   void addItem();
@@ -76,8 +78,8 @@ class ConsoleUI {
         admin_service_(admin_service),
         cart_service_(cart_service),
         order_service_(order_service),
-        item_repository_(item_repository),
-        report_service_(report_service) {}
+        report_service_(report_service),
+        item_repository_(item_repository) {}
 
   void run();
 };

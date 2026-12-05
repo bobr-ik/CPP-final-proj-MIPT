@@ -1,5 +1,3 @@
-#pragma once
-
 #include "ItemDiscount.h"
 
 #include <stdexcept>
@@ -24,8 +22,8 @@ ItemDiscount::ItemDiscount(std::string promo, int item_id, int usage_limit, int 
     : id_(generateId()),
       promo_(promo),
       item_id_(item_id),
-      usage_count_(0),
       usage_limit_(usage_limit),
+      usage_count_(0),
       discount_percent_(discount_percent) {
   validateDiscountPercent(discount_percent);
   validateUsageLimit(usage_limit);

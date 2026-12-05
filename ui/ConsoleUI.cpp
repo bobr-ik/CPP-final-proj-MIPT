@@ -1,8 +1,9 @@
-#include "UItools.cpp"
 #include "ConsoleUI.h"
 
 #include <algorithm>
 #include <iostream>
+
+#include "UItools.h"
 
 void ConsoleUI::run() {
   running_ = true;
@@ -45,9 +46,13 @@ void ConsoleUI::runMenu(const std::string& title, const std::vector<Command>& co
 
     try {
       it->handler();
+
+      if (menu_changed_) {
+        menu_changed_ = false;
+        return;
+      }
     } catch (const std::exception& e) {
       std::cout << "Error: " << e.what() << '\n';
     }
   }
 }
-

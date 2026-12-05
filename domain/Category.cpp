@@ -1,4 +1,3 @@
-#pragma once
 #include "Category.h"
 
 #include <stdexcept>
@@ -16,7 +15,4 @@ void Category::validateName(const std::string& name) {
     throw std::invalid_argument("Name must contain 3-64 characters");
   }
 }
-
-Category::Category(std::string name) : name_(std::move(name)), id_(generateId()) {
-  validateName(name_);
-}
+Category::Category(std::string name) : id_(generateId()), name_(std::move(name)) {}

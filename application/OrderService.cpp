@@ -1,12 +1,16 @@
 #include "OrderService.h"
 
+#include <algorithm>
 #include <memory>
 #include <stdexcept>
 #include <utility>
 
 #include "ServerUtils.h"
 
-int OrderService::createOrder(int user_id) {
+int OrderService::createOrder(
+    int user_id,
+    const std::vector<std::string>& promo_codes) {
+
   std::optional<Cart> cart = cart_repository_.getByUserId(user_id);
 
   if (!cart || cart->isEmpty()) {
@@ -18,19 +22,44 @@ int OrderService::createOrder(int user_id) {
   for (const CartItem& cart_item : cart->getItems()) {
     Item item = getRequired(item_repository_, cart_item.item_id, "Item");
 
-    order_items.push_back(OrderItem{item.getId(), item.getName(), item.getCategory(),
-                                    cart_item.quantity, item.getPrice(), item.getPrice()});
+    order_items.push_back(OrderItem{
+        item.getId(),
+        item.getName(),
+        item.getCategory(),
+        cart_item.quantity,
+        item.getPrice(),
+        item.getPrice()
+    });
   }
 
   std::vector<std::shared_ptr<IDiscount>> applied_discounts;
+  auto discounts = discount_repository_.getAll();
 
-  for (const auto& discount : discount_repository_.getAll()) {
+  for (const std::string& promo : promo_codes) {
+    auto it = std::find_if(
+        discounts.begin(), discounts.end(),
+        [&promo](const std::shared_ptr<IDiscount>& discount) {
+          return discount->getPromo() == promo;
+        });
+
+    if (it == discounts.end()) {
+      throw std::invalid_argument("Invalid promo code: " + promo);
+    }
+
+    std::shared_ptr<IDiscount> discount = *it;
+
     if (!discount->canBeApplied()) {
-      continue;
+      throw std::invalid_argument("Promo code has expired: " + promo);
+    }
+
+    auto already_applied = std::find(
+        applied_discounts.begin(), applied_discounts.end(), discount);
+
+    if (already_applied != applied_discounts.end()) {
+      throw std::invalid_argument("Promo code already used: " + promo);
     }
 
     discount->useDiscount(order_items);
-
     applied_discounts.push_back(discount);
   }
 

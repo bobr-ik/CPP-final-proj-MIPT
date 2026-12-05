@@ -1,5 +1,3 @@
-#pragma once
-
 #include "CartService.h"
 
 #include <optional>

@@ -1,4 +1,3 @@
-#pragma once
 #include "ConsoleUI.h"
 
 void ConsoleUI::runGuestMenu() {
@@ -10,11 +9,12 @@ void ConsoleUI::runGuestMenu() {
 }
 void ConsoleUI::runCustomerMenu() {
   runMenu("CUSTOMER", {
-                          {1, "Browse items", [this] { browseItems(); }},
-                          {2, "View cart", [this] { viewCart(); }},
-                          {3, "My orders", [this] { viewOrders(); }},
-                          {4, "Logout", [this] { logout(); }},
-                      });
+      {1, "Browse items", [this] { browseItems(); }},
+      {2, "View cart", [this] { viewCart(); }},
+      {3, "Form order", [this] { formOrder(); }},
+      {4, "My orders", [this] { viewOrders(); }},
+      {5, "Logout", [this] { logout(); }},
+  });
 }
 
 void ConsoleUI::runAdminMenu() {
@@ -38,7 +38,7 @@ void ConsoleUI::runDiscountMenu() {
                            {3, "Add category discount", [this] { addCategoryDiscount(); }},
                            {4, "Add global discount", [this] { addGlobalDiscount(); }},
                            {5, "Remove discount", [this] { removeDiscount(); }},
-                           {6, "Back", [this] {}},
+                           {6, "Back", [this] { menu_changed_ = true; }},
                        });
 }
 
@@ -48,6 +48,6 @@ void ConsoleUI::runReportMenu() {
                          {2, "Total orders count", [this] { showTotalOrdersCount(); }},
                          {3, "Items sold count", [this] { showItemsSoldCount(); }},
                          {4, "Category sales count", [this] { showCategorySalesCount(); }},
-                         {5, "Back", [this] {}},
+                         {5, "Back", [this] { menu_changed_ = true; }},
                      });
 }

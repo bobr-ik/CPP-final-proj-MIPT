@@ -2,19 +2,17 @@
 #include <exception>
 #include <iostream>
 
-#include "ui/ConsoleUI.h"
-
-#include "infrastructure/InMemoryUserRepository.h"
-#include "infrastructure/InMemoryItemRepository.h"
-#include "infrastructure/InMemoryCategoryRepository.h"
-#include "infrastructure/InMemoryCartRepository.h"
-#include "infrastructure/InMemoryOrderRepository.h"
-#include "infrastructure/InMemoryDiscountRepository.h"
-
-#include "application/AuthService.h"
 #include "application/AdminService.h"
+#include "application/AuthService.h"
 #include "application/CartService.h"
 #include "application/OrderService.h"
+#include "infrastructure/InMemoryCartRepository.h"
+#include "infrastructure/InMemoryCategoryRepository.h"
+#include "infrastructure/InMemoryDiscountRepository.h"
+#include "infrastructure/InMemoryItemRepository.h"
+#include "infrastructure/InMemoryOrderRepository.h"
+#include "infrastructure/InMemoryUserRepository.h"
+#include "ui/ConsoleUI.h"
 
 int main() {
   try {
@@ -27,27 +25,14 @@ int main() {
 
     AuthService auth_service(user_repository);
 
-    AdminService admin_service(
-        item_repository,
-        category_repository,
-        discount_repository);
+    AdminService admin_service(item_repository, category_repository, discount_repository);
 
-    CartService cart_service(
-        cart_repository,
-        item_repository);
+    CartService cart_service(cart_repository, item_repository);
 
-    OrderService order_service(
-        cart_repository,
-        item_repository,
-        order_repository,
-        discount_repository);
+    OrderService order_service(cart_repository, item_repository, order_repository,
+                               discount_repository);
 
-    ConsoleUI ui(
-        auth_service,
-        admin_service,
-        cart_service,
-        order_service,
-        item_repository);
+    ConsoleUI ui(auth_service, admin_service, cart_service, order_service, item_repository);
 
     ui.run();
 

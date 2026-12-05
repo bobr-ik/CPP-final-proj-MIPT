@@ -1,16 +1,14 @@
 
+#include "ConsoleUI.h"
+
 #include <algorithm>
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
 #include <limits>
-#include "ConsoleUI.h"
-
 
 void printPrice(int64_t price) {
-  std::cout << price / 100 << '.'
-            << std::setw(2) << std::setfill('0')
-            << price % 100
+  std::cout << price / 100 << '.' << std::setw(2) << std::setfill('0') << price % 100
             << std::setfill(' ');
 }
 
@@ -27,8 +25,7 @@ int readInt(const std::string& prompt) {
     std::cout << "Invalid input. Enter an integer.\n";
 
     std::cin.clear();
-    std::cin.ignore(
-        std::numeric_limits<std::streamsize>::max(), '\n');
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
   }
 }
 
@@ -39,18 +36,14 @@ std::string readString(const std::string& prompt) {
   return value;
 }
 
-ConsoleUI::ConsoleUI(
-    AuthService& auth_service,
-    AdminService& admin_service,
-    CartService& cart_service,
-    OrderService& order_service,
-    IItemRepository& item_repository)
+ConsoleUI::ConsoleUI(AuthService& auth_service, AdminService& admin_service,
+                     CartService& cart_service, OrderService& order_service,
+                     IItemRepository& item_repository)
     : auth_service_(auth_service),
       admin_service_(admin_service),
       cart_service_(cart_service),
       order_service_(order_service),
       item_repository_(item_repository) {}
-
 
 void ConsoleUI::run() {
   running_ = true;
@@ -66,18 +59,12 @@ void ConsoleUI::run() {
   }
 }
 
-
-void ConsoleUI::runMenu(
-    const std::string& title,
-    const std::vector<Command>& commands) {
-
+void ConsoleUI::runMenu(const std::string& title, const std::vector<Command>& commands) {
   while (running_) {
-    std::cout << "\n========== " << title
-              << " ==========\n";
+    std::cout << "\n========== " << title << " ==========\n";
 
     for (const auto& command : commands) {
-      std::cout << command.id << ". "
-                << command.name << '\n';
+      std::cout << command.id << ". " << command.name << '\n';
     }
 
     std::cout << "0. Exit\n";
@@ -89,11 +76,8 @@ void ConsoleUI::runMenu(
       return;
     }
 
-    auto it = std::find_if(
-        commands.begin(), commands.end(),
-        [choice](const Command& command) {
-          return command.id == choice;
-        });
+    auto it = std::find_if(commands.begin(), commands.end(),
+                           [choice](const Command& command) { return command.id == choice; });
 
     if (it == commands.end()) {
       std::cout << "Unknown command\n";
@@ -108,39 +92,35 @@ void ConsoleUI::runMenu(
   }
 }
 
-
 // ==================== MENUS ====================
 
 void ConsoleUI::runGuestMenu() {
   runMenu("GUEST", {
-      {1, "Login", [this] { login(); }},
-      {2, "Browse items", [this] { browseItems(); }},
-  });
+                       {1, "Login", [this] { login(); }},
+                       {2, "Browse items", [this] { browseItems(); }},
+                   });
 }
-
 
 void ConsoleUI::runCustomerMenu() {
   runMenu("CUSTOMER", {
-      {1, "Browse items", [this] { browseItems(); }},
-      {2, "View cart", [this] { viewCart(); }},
-      {3, "My orders", [this] { viewOrders(); }},
-      {4, "Logout", [this] { logout(); }},
-  });
+                          {1, "Browse items", [this] { browseItems(); }},
+                          {2, "View cart", [this] { viewCart(); }},
+                          {3, "My orders", [this] { viewOrders(); }},
+                          {4, "Logout", [this] { logout(); }},
+                      });
 }
-
 
 void ConsoleUI::runAdminMenu() {
   runMenu("ADMIN", {
-      {1, "Browse items", [this] { browseItems(); }},
-      {2, "Add item", [this] { addItem(); }},
-      {3, "Remove item", [this] { removeItem(); }},
-      {4, "Update item", [this] { updateItem(); }},
-      {5, "Add category", [this] { addCategory(); }},
-      {6, "Remove category", [this] { removeCategory(); }},
-      {7, "Logout", [this] { logout(); }},
-  });
+                       {1, "Browse items", [this] { browseItems(); }},
+                       {2, "Add item", [this] { addItem(); }},
+                       {3, "Remove item", [this] { removeItem(); }},
+                       {4, "Update item", [this] { updateItem(); }},
+                       {5, "Add category", [this] { addCategory(); }},
+                       {6, "Remove category", [this] { removeCategory(); }},
+                       {7, "Logout", [this] { logout(); }},
+                   });
 }
-
 
 // ==================== AUTH ====================
 
@@ -151,19 +131,16 @@ void ConsoleUI::login() {
   current_user_ = auth_service_.authenticate(login, password);
 
   if (current_user_) {
-    std::cout << "Welcome, "
-              << current_user_->getLogin() << "!\n";
+    std::cout << "Welcome, " << current_user_->getLogin() << "!\n";
   } else {
     std::cout << "Invalid login or password\n";
   }
 }
 
-
 void ConsoleUI::logout() {
   current_user_.reset();
   std::cout << "Logged out\n";
 }
-
 
 // ==================== ITEMS ====================
 
@@ -190,8 +167,7 @@ void ConsoleUI::browseItems() {
   }
 
   if (current_user_ && !current_user_->isAdmin()) {
-    int item_id = readInt(
-        "Enter item ID to add to cart (0 to return): ");
+    int item_id = readInt("Enter item ID to add to cart (0 to return): ");
 
     if (item_id == 0) {
       return;
@@ -199,13 +175,11 @@ void ConsoleUI::browseItems() {
 
     int quantity = readInt("Quantity: ");
 
-    cart_service_.addItem(
-        current_user_->getId(), item_id, quantity);
+    cart_service_.addItem(current_user_->getId(), item_id, quantity);
 
     std::cout << "Item added to cart\n";
   }
 }
-
 
 // ==================== CART ====================
 
@@ -224,14 +198,12 @@ void ConsoleUI::viewCart() {
   std::cout << "\n========== CART ==========\n";
 
   for (const auto& cart_item : cart.getItems()) {
-    std::cout << "Item ID: " << cart_item.item_id
-              << ", quantity: " << cart_item.quantity;
+    std::cout << "Item ID: " << cart_item.item_id << ", quantity: " << cart_item.quantity;
 
     auto item = item_repository_.getById(cart_item.item_id);
 
     if (item) {
-      std::cout << ", name: " << item->getName()
-                << ", price: ";
+      std::cout << ", name: " << item->getName() << ", price: ";
       printPrice(item->getPrice());
     } else {
       std::cout << ", item no longer exists";
@@ -252,8 +224,7 @@ void ConsoleUI::viewCart() {
       int item_id = readInt("Item ID: ");
       int quantity = readInt("New quantity: ");
 
-      cart_service_.setQuantity(
-          current_user_->getId(), item_id, quantity);
+      cart_service_.setQuantity(current_user_->getId(), item_id, quantity);
 
       std::cout << "Quantity updated\n";
       break;
@@ -262,19 +233,16 @@ void ConsoleUI::viewCart() {
     case 2: {
       int item_id = readInt("Item ID: ");
 
-      cart_service_.removeItem(
-          current_user_->getId(), item_id);
+      cart_service_.removeItem(current_user_->getId(), item_id);
 
       std::cout << "Item removed\n";
       break;
     }
 
     case 3: {
-      int order_id =
-          order_service_.createOrder(current_user_->getId());
+      int order_id = order_service_.createOrder(current_user_->getId());
 
-      std::cout << "Order created. ID: "
-                << order_id << '\n';
+      std::cout << "Order created. ID: " << order_id << '\n';
       break;
     }
 
@@ -286,7 +254,6 @@ void ConsoleUI::viewCart() {
   }
 }
 
-
 // ==================== ORDERS ====================
 
 void ConsoleUI::viewOrders() {
@@ -294,8 +261,7 @@ void ConsoleUI::viewOrders() {
     return;
   }
 
-  auto orders =
-      order_service_.getUserOrders(current_user_->getId());
+  auto orders = order_service_.getUserOrders(current_user_->getId());
 
   if (orders.empty()) {
     std::cout << "You have no orders\n";
@@ -305,17 +271,14 @@ void ConsoleUI::viewOrders() {
   std::cout << "\n========== MY ORDERS ==========\n";
 
   for (const auto& order : orders) {
-    std::cout << "\nOrder ID: " << order.getId()
-              << "\nTotal: ";
+    std::cout << "\nOrder ID: " << order.getId() << "\nTotal: ";
 
     printPrice(order.getTotalPrice());
 
     std::cout << "\nItems:\n";
 
     for (const auto& item : order.getItems()) {
-      std::cout << "  " << item.item_name
-                << " x" << item.quantity
-                << " = ";
+      std::cout << "  " << item.item_name << " x" << item.quantity << " = ";
 
       printPrice(item.getTotalPrice());
 
@@ -339,14 +302,12 @@ void ConsoleUI::viewOrders() {
 
   switch (choice) {
     case 1:
-      order_service_.payOrder(
-          order_id, current_user_->getId());
+      order_service_.payOrder(order_id, current_user_->getId());
       std::cout << "Order paid\n";
       break;
 
     case 2:
-      order_service_.cancelOrder(
-          order_id, current_user_->getId());
+      order_service_.cancelOrder(order_id, current_user_->getId());
       std::cout << "Order cancelled\n";
       break;
 
@@ -354,7 +315,6 @@ void ConsoleUI::viewOrders() {
       std::cout << "Unknown command\n";
   }
 }
-
 
 // ==================== ADMIN ====================
 
@@ -364,12 +324,10 @@ void ConsoleUI::addItem() {
   std::string description = readString("Description: ");
   int64_t price = readInt("Price in kopecks: ");
 
-  int item_id = admin_service_.addItem(
-      category_id, name, description, price);
+  int item_id = admin_service_.addItem(category_id, name, description, price);
 
   std::cout << "Item created. ID: " << item_id << '\n';
 }
-
 
 void ConsoleUI::removeItem() {
   int item_id = readInt("Item ID: ");
@@ -379,7 +337,6 @@ void ConsoleUI::removeItem() {
   std::cout << "Item removed\n";
 }
 
-
 void ConsoleUI::updateItem() {
   int item_id = readInt("Item ID: ");
   int category_id = readInt("New category ID: ");
@@ -387,22 +344,18 @@ void ConsoleUI::updateItem() {
   std::string description = readString("New description: ");
   int64_t price = readInt("New price in kopecks: ");
 
-  admin_service_.updateItem(
-      item_id, category_id, name, description, price);
+  admin_service_.updateItem(item_id, category_id, name, description, price);
 
   std::cout << "Item updated\n";
 }
-
 
 void ConsoleUI::addCategory() {
   std::string name = readString("Category name: ");
 
   int category_id = admin_service_.addCategory(name);
 
-  std::cout << "Category created. ID: "
-            << category_id << '\n';
+  std::cout << "Category created. ID: " << category_id << '\n';
 }
-
 
 void ConsoleUI::removeCategory() {
   int category_id = readInt("Category ID: ");

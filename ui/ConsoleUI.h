@@ -52,12 +52,8 @@ class ConsoleUI {
   void removeCategory();
 
  public:
-  ConsoleUI(
-    AuthService& auth_service,
-    AdminService& admin_service,
-    CartService& cart_service,
-    OrderService& order_service,
-    IItemRepository& item_repository);
+  ConsoleUI(AuthService& auth_service, AdminService& admin_service, CartService& cart_service,
+            OrderService& order_service, IItemRepository& item_repository);
 
   void run();
 };

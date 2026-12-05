@@ -28,12 +28,8 @@ void User::validateRole(Role role) {
   }
 }
 
-User::User(std::string login, std::string password, Role role) {
-  validateLogin(login);
-  validatePassword(password);
-
-  id_ = generateId();
-  login_ = std::move(login);
-  password_ = std::move(password);
-  role_ = role;
+User::User(std::string login, std::string pwd, Role role)
+    : id_(generateId()), login_(std::move(login)), password_(std::move(pwd)), role_(role) {
+  validateLogin(login_);
+  validatePassword(password_);
 }

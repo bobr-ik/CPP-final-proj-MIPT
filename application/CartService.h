@@ -19,6 +19,6 @@ class CartService {
   void removeItem(int user_id, int item_id);
   void setQuantity(int user_id, int item_id, int quantity);
 
-  Cart getCart(int user_id) const;
+  Cart getCart(int user_id);
   void clearCart(int user_id);
 };

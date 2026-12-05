@@ -1,42 +1,46 @@
 #pragma once
 
-#include <optional>
-#include <stdexcept>
-#include <vector>
-
 #include "CartService.h"
 
-// class CartService {
-//  private:
-//   ICartRepository& cart_repository_;
-//   IItemRepository& item_repository_;
+#include <optional>
+#include <stdexcept>
 
-//  public:
-//   CartService(ICartRepository& cart_repository, IItemRepository& item_repository);
+Cart CartService::getCart(int user_id) {
+  std::optional<Cart> cart = cart_repository_.getByUserId(user_id);
 
-//   void addItem(int user_id, int item_id, int quantity);
-//   void removeItem(int user_id, int item_id);
-//   void setQuantity(int user_id, int item_id, int quantity);
+  if (!cart) {
+    Cart new_cart(user_id);
+    cart_repository_.save(new_cart);
+    return new_cart;
+  }
 
-//   Cart getCart(int user_id) const;
-//   void clearCart(int user_id);
-// };
+  return *cart;
+}
 
 void CartService::addItem(int user_id, int item_id, int quantity) {
-  std::optional<Item> item = item_repository_.getById(item_id);
-  if (!item) {
+  if (!item_repository_.getById(item_id)) {
     throw std::invalid_argument("No such item");
   }
-  cart_repository_.add(user_id, item_id, quantity);
+
+  Cart cart = getCart(user_id);
+  cart.addItem(item_id, quantity);
+  cart_repository_.save(cart);
 }
 
 void CartService::removeItem(int user_id, int item_id) {
-  std::optional<Item> item = item_repository_.getById(item_id);
-  if (!item) {
-    throw std::invalid_argument("No such item");
-  }
-  if (!cart_repository_.isContained(user_id, item_id)) {
-    return;
-  }
-  cart_repository_.removeByID(user_id, item_id);
+  Cart cart = getCart(user_id);
+  cart.removeItem(item_id);
+  cart_repository_.save(cart);
+}
+
+void CartService::setQuantity(int user_id, int item_id, int quantity) {
+  Cart cart = getCart(user_id);
+  cart.setQuantity(item_id, quantity);
+  cart_repository_.save(cart);
+}
+
+void CartService::clearCart(int user_id) {
+  Cart cart = getCart(user_id);
+  cart.clear();
+  cart_repository_.save(cart);
 }

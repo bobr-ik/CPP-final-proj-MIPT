@@ -22,7 +22,7 @@ class ItemDiscount : public IDiscount {
  public:
   ItemDiscount(int id, std::string promo, int item_id, int usage_limit, int discount_percent);
 
-  virtual int64_t calculateDiscount(Order& order) const override;
+  virtual int64_t calculateDiscount(const Order& order) const override;
 
   int getId() const { return id_; }
   const std::string& getPromo() const { return promo_; }

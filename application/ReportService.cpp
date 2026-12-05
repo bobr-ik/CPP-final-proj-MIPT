@@ -29,19 +29,20 @@ int ReportService::getItemsSoldCount(int item_id) const {
   }
 
   int count = 0;
-  std::for_each(order_repository_.getAll().begin(), order_repository_.getAll().end(),
-                [&count, item_id](const Order& order) {
-                  if (order.getOrderStatus() != OrderStatus::PAID) {
-                    return;
-                  }
+  auto orders = order_repository_.getAll();
 
-                  std::for_each(order.getItems().begin(), order.getItems().end(),
-                                [&count, item_id](const OrderItem& item) {
-                                  if (item.item_id == item_id) {
-                                    count += item.quantity;
-                                  }
-                                });
-                });
+  std::for_each(orders.begin(), orders.end(), [&count, item_id](const Order& order) {
+    if (order.getOrderStatus() != OrderStatus::PAID) {
+      return;
+    }
+
+    std::for_each(order.getItems().begin(), order.getItems().end(),
+                  [&count, item_id](const OrderItem& item) {
+                    if (item.item_id == item_id) {
+                      count += item.quantity;
+                    }
+                  });
+  });
 
   return count;
 }

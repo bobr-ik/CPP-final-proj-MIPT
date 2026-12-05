@@ -33,7 +33,7 @@ class Order {
   const std::vector<OrderItem>& getItems() const { return items_; }
   OrderStatus getOrderStatus() const { return status_; }
 
-  int getTotalPrice() const;
+  int64_t getTotalPrice() const;
 
   void pay();
   void cancel();

@@ -15,6 +15,7 @@ class Cart {
   static int next_id_;
   static int generateId();
   static void validateQuantity(const int quantity);
+  static void validateItemId(const int quantity);
 
  public:
   Cart(int user_id);

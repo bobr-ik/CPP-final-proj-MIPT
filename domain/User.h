@@ -5,10 +5,10 @@ enum class Role { ADMIN, CUSTOMER };
 
 class User {
  private:
-  int id;
-  std::string login;
-  std::string password;
-  Role role;
+  int id_;
+  std::string login_;
+  std::string password_;
+  Role role_;
 
   static int nextId;
   static int generateId();
@@ -19,9 +19,9 @@ class User {
  public:
   User(std::string login, std::string pwd, Role role);
 
-  const int getId() const { return id; }
-  const std::string& getLogin() const { return login; }
-  Role getRole() const { return role; }
-  bool isAdmin() const { return role == Role::ADMIN; }
-  bool checkPassword(const std::string& pwd) const { return password == pwd; }
+  const int getId() const { return id_; }
+  const std::string& getLogin() const { return login_; }
+  Role getRole() const { return role_; }
+  bool isAdmin() const { return role_ == Role::ADMIN; }
+  bool checkPassword(const std::string& pwd) const { return password_ == pwd; }
 };

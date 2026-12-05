@@ -3,16 +3,16 @@
 
 class Category {
  private:
-  int id;
-  std::string name;
+  int id_;
+  std::string name_;
   
-  static int nextId;
+  static int next_id_;
   static int generateId();
   static void validateName(const std::string& name);
 
  public:
   Category(std::string name);
 
-  const int getId() const { return id; }
-  const std::string& getName() const { return name; }
+  const int getId() const { return id_; }
+  const std::string& getName() const { return name_; }
 };

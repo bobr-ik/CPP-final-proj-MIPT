@@ -3,13 +3,13 @@
 
 class Item {
  private:
-  int id;
-  int category_id;
-  double price;
-  std::string name;
-  std::string description;
+  int id_;
+  int category_id_;
+  double price_;
+  std::string name_;
+  std::string description_;
 
-  static int nextId;
+  static int next_id_;
   static int generateId();
 
   static void validateName(const std::string& password);
@@ -19,9 +19,9 @@ class Item {
  public:
   Item(std::string name, std::string description, int category_id, double price);
 
-  const int getId() const { return id; }
-  int getCategory() const { return category_id; }
-  const double getPrice() const { return price; }
-  const std::string& getName() const { return name; }
-  const std::string& getDescription() const { return description; }
+  const int getId() const { return id_; }
+  int getCategory() const { return category_id_; }
+  const double getPrice() const { return price_; }
+  const std::string& getName() const { return name_; }
+  const std::string& getDescription() const { return description_; }
 };

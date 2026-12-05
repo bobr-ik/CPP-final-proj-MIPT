@@ -12,8 +12,9 @@ class Cart {
   int user_id_;
   std::vector<CartItem> items_;
 
+  static int next_id_;
   static int generateId();
-  static void CheckQuantity(const int quantity);
+  static void validateQuantity(const int quantity);
 
  public:
   Cart(int user_id);

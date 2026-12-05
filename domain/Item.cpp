@@ -34,3 +34,22 @@ Item::Item(std::string name, std::string description, int category_id, int64_t p
   validateName(name_);
   validatePrice(price_);
 }
+
+void Item::update(
+    const std::string& name,
+    const std::string& description,
+    int category_id,
+    int64_t price) {
+
+  validateName(name);
+  validatePrice(price);
+
+  if (category_id <= 0) {
+    throw std::invalid_argument("Invalid category ID");
+  }
+
+  name_ = name;
+  description_ = description;
+  category_id_ = category_id;
+  price_ = price;
+}

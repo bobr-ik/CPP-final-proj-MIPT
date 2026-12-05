@@ -14,7 +14,10 @@ class AdminService {
 
  public:
   AdminService(IItemRepository& item_repository, ICategoryRepository& category_repository,
-               IDiscountRepository& discount_repository);
+               IDiscountRepository& discount_repository)
+      : item_repository_(item_repository),
+        category_repository_(category_repository),
+        discount_repository_(discount_repository) {}
 
   int addItem(int category_id, const std::string& name, const std::string& description,
               int64_t price);

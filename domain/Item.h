@@ -5,7 +5,7 @@ class Item {
  private:
   int id_;
   int category_id_;
-  int64_t price_; // Копейки
+  int64_t price_;  // Копейки
   std::string name_;
   std::string description_;
 
@@ -23,4 +23,6 @@ class Item {
   int64_t getPrice() const { return price_; }
   const std::string& getName() const { return name_; }
   const std::string& getDescription() const { return description_; }
+  void update(const std::string& name, const std::string& description, int category_id,
+              int64_t price);
 };

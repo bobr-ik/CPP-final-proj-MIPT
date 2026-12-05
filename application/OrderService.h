@@ -3,9 +3,9 @@
 #include <vector>
 
 #include "../domain/repository/ICartRepository.h"
+#include "../domain/repository/IDiscountRepository.h"
 #include "../domain/repository/IItemRepository.h"
 #include "../domain/repository/IOrderRepository.h"
-#include "../domain/repository/IDiscountRepository.h"
 
 class OrderService {
  private:
@@ -15,11 +15,12 @@ class OrderService {
   IDiscountRepository& discount_repository_;
 
  public:
-  OrderService(
-      ICartRepository& cart_repository,
-      IItemRepository& item_repository,
-      IOrderRepository& order_repository,
-      IDiscountRepository& discount_repository);
+  OrderService(ICartRepository& cart_repository, IItemRepository& item_repository,
+               IOrderRepository& order_repository, IDiscountRepository& discount_repository)
+      : cart_repository_(cart_repository),
+        item_repository_(item_repository),
+        order_repository_(order_repository),
+        discount_repository_(discount_repository) {}
 
   int createOrder(int user_id);
 

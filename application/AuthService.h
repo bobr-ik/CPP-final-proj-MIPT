@@ -10,7 +10,7 @@ class AuthService {
   IUserRepository& user_repository_;
 
  public:
-  explicit AuthService(IUserRepository& user_repository);
+  explicit AuthService(IUserRepository& user_repository) : user_repository_(user_repository) {}
 
   std::optional<User> authenticate(const std::string& login, const std::string& password) const;
 };

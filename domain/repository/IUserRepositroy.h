@@ -3,7 +3,7 @@
 #include <vector>
 #include <string>
 
-#include "domain/User.h"
+#include "../User.h"
 
 class IUserRepository {
  public:

@@ -2,7 +2,7 @@
 #include <optional>
 #include <vector>
 
-#include "domain/Item.h"
+#include "../Item.h"
 
 class IItemRepository {
  public:

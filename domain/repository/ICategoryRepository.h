@@ -2,7 +2,7 @@
 #include <optional>
 #include <vector>
 
-#include "domain/Category.h"
+#include "../Category.h"
 
 class ICategoryRepository {
  public:

@@ -3,7 +3,7 @@
 #include <optional>
 #include <vector>
 
-#include "domain/Discounts/IDiscount.h"
+#include "../Discounts/IDiscount.h"
 
 class IDiscountRepository {
  public:

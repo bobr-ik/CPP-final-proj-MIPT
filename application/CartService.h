@@ -12,7 +12,8 @@ class CartService {
   IItemRepository& item_repository_;
 
  public:
-  CartService(ICartRepository& cart_repository, IItemRepository& item_repository);
+  CartService(ICartRepository& cart_repository, IItemRepository& item_repository)
+      : cart_repository_(cart_repository), item_repository_(item_repository) {}
 
   void addItem(int user_id, int item_id, int quantity);
   void removeItem(int user_id, int item_id);

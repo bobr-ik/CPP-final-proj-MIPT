@@ -19,6 +19,7 @@ class Order {
   int user_id_;
   std::vector<OrderItem> items_;
   OrderStatus status_;
+  std::vector<int> discounts_;
 
   static int next_id_;
   static int generateId();

@@ -10,7 +10,7 @@ class User {
   std::string password_;
   Role role_;
 
-  static int nextId;
+  static int next_id_;
   static int generateId();
 
   static void validateLogin(const std::string& login);

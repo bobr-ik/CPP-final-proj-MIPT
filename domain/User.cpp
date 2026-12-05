@@ -2,9 +2,9 @@
 
 #include <stdexcept>
 
-int User::nextId = 1;
+int User::next_id_ = 1;
 
-int User::generateId() { return nextId++; }
+int User::generateId() { return next_id_++; }
 
 void User::validateLogin(const std::string& login) {
   if (login.empty()) {

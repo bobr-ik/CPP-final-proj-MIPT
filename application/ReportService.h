@@ -15,7 +15,10 @@ class ReportService {
 
  public:
   ReportService(IOrderRepository& order_repository, IItemRepository& item_repository,
-                ICategoryRepository& category_repository);
+                ICategoryRepository& category_repository)
+      : order_repository_(order_repository),
+        item_repository_(item_repository),
+        category_repository_(category_repository) {}
 
   int64_t getTotalRevenue() const;
 

@@ -19,7 +19,7 @@ class User {
  public:
   User(std::string login, std::string pwd, Role role);
 
-  const int getId() const { return id_; }
+  int getId() const { return id_; }
   const std::string& getLogin() const { return login_; }
   Role getRole() const { return role_; }
   bool isAdmin() const { return role_ == Role::ADMIN; }

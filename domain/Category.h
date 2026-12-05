@@ -13,6 +13,6 @@ class Category {
  public:
   Category(std::string name);
 
-  const int getId() const { return id_; }
+  int getId() const { return id_; }
   const std::string& getName() const { return name_; }
 };

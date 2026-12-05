@@ -18,9 +18,9 @@ class Item {
  public:
   Item(std::string name, std::string description, int category_id, int64_t price);
 
-  const int getId() const { return id_; }
+  int getId() const { return id_; }
   int getCategory() const { return category_id_; }
-  const int64_t getPrice() const { return price_; }
+  int64_t getPrice() const { return price_; }
   const std::string& getName() const { return name_; }
   const std::string& getDescription() const { return description_; }
 };

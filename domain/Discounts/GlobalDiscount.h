@@ -12,17 +12,17 @@ class GlobalDiscount : public IDiscount {
 
   int usage_limit_;
   int usage_count_ = 0;
-  int discount_percent_;
+  double discount_percent_;
 
   static int next_id_;
   static int generateId();
 
   void validatePromo(std::string promo);
   void validateUsageLimit(int usage_limit);
-  void validateDiscountPercent(int discount_percent);
+  void validateDiscountPercent(double discount_percent);
 
  public:
-  GlobalDiscount(std::string promo, int usage_limit, int discount_percent);
+  GlobalDiscount(std::string promo, int usage_limit, double discount_percent);
 
   virtual int64_t calculateDiscount(const Order& order) const override;
 

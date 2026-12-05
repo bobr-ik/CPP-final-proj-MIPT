@@ -10,21 +10,21 @@ class CategoryDiscount : public IDiscount {
   int id_;
   std::string promo_;
 
-  int category_id;
+  int category_id_;
   int usage_limit_;
   int usage_count_ = 0;
-  int discount_percent_;
+  double discount_percent_;
 
   void validatePromo(std::string promo);
   void validateUsageLimit(int usage_limit);
-  void validateDiscountPercent(int discount_percent);
+  void validateDiscountPercent(double discount_percent);
 
   static int next_id_;
   static int generateId();
 
  public:
   CategoryDiscount(std::string promo, int category_id, int usage_limit,
-                   int discount_percent);
+                   double discount_percent);
 
   virtual int64_t calculateDiscount(const Order& order) const override;
 

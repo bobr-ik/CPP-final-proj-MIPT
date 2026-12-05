@@ -1,8 +1,7 @@
 #pragma once
 
 #include <cstdint>
-
-class Order;
+#include "../Order.h"
 
 class IDiscount {
  public:

@@ -5,7 +5,6 @@
 
 #include "IDiscount.h"
 
-
 class ItemDiscount : public IDiscount {
  protected:
   int id_;

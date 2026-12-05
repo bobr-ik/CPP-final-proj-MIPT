@@ -18,3 +18,10 @@ auto getRequired(
 
   return *entity;
 }
+
+template <typename Container, typename Function>
+void forEach(const Container& container, Function function) {
+  for (const auto& element : container) {
+    function(element);
+  }
+}

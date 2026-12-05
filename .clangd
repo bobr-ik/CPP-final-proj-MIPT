@@ -1,2 +1,5 @@
 SemanticTokens:
   DisabledKinds: [ Operator ]
+
+CompileFlags:
+  Add: [-I.]

@@ -3,8 +3,8 @@
 
 #include <cstdint>
 #include <stdexcept>
-#include <vector>
 #include <utility>
+#include <vector>
 
 int Order::next_id_ = 1;
 
@@ -30,6 +30,10 @@ void Order::validateItems(const std::vector<OrderItem>& items) {
 
     if (item.price_at_purchase <= 0) {
       throw std::invalid_argument("Price should be positive");
+    }
+
+    if (item.category_id <= 0) {
+      throw std::invalid_argument("Category ID should be positive");
     }
   }
 }

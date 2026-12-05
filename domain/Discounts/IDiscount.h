@@ -5,7 +5,7 @@
 
 class IDiscount {
  public:
-  virtual int64_t calculateDiscount(const Order& order) const = 0;
+  virtual void useDiscount(std::vector<OrderItem>& order_items) const = 0;
   virtual void registerUsage() = 0;
   virtual bool canBeApplied() const = 0;
   virtual int getId() const = 0;

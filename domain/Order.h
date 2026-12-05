@@ -7,10 +7,12 @@ enum class OrderStatus { CREATED, PAID, CANCELLED };
 struct OrderItem {
   int item_id;
   std::string item_name;
+  int category_id;
   int quantity;
-  int price_at_purchase;  // копейки
+  int64_t price_at_purchase;  // копейки
+  int64_t price_after_discounts; 
 
-  int getTotalPrice() const { return quantity * price_at_purchase; }
+  int getTotalPrice() const { return quantity * price_after_discounts; }
 };
 
 class Order {

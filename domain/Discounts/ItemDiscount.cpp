@@ -2,7 +2,6 @@
 
 #include "ItemDiscount.h"
 
-#include <cstdint>
 #include <stdexcept>
 
 int ItemDiscount::next_id_ = 1;
@@ -19,13 +18,13 @@ void ItemDiscount::validateUsageLimit(int usage_limit) {
     throw std::invalid_argument("Usage limit must be more than 0");
   }
 }
-void ItemDiscount::validateDiscountPercent(double discount_percent) {
+void ItemDiscount::validateDiscountPercent(int discount_percent) {
   if (discount_percent <= 0 || 100 < discount_percent) {
     throw std::invalid_argument("discount percent must be from 1 to 100");
   }
 }
 
-ItemDiscount::ItemDiscount(std::string promo, int item_id, int usage_limit, double discount_percent)
+ItemDiscount::ItemDiscount(std::string promo, int item_id, int usage_limit, int discount_percent)
     : id_(generateId()),
       promo_(promo),
       item_id_(item_id),
@@ -37,15 +36,12 @@ ItemDiscount::ItemDiscount(std::string promo, int item_id, int usage_limit, doub
   validatePromo(promo);
 }
 
-int64_t ItemDiscount::calculateDiscount(const Order& order) const {
-  double total_discount{};
-
-  for (const auto& item : order.getItems()) {
+void ItemDiscount::useDiscount(std::vector<OrderItem>& order_items) const {
+  for (auto& item : order_items) {
     if (item.item_id == item_id_) {
-      total_discount += (discount_percent_ / 100) * item.price_at_purchase * item.quantity;
+      item.price_after_discounts = item.price_after_discounts * (100 - discount_percent_) / 100;
     }
   }
-  return static_cast<int64_t>(total_discount);
 }
 
 void ItemDiscount::registerUsage() {

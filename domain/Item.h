@@ -14,7 +14,6 @@ class Item {
 
   static void validateName(const std::string& password);
   static void validatePrice(const double price);
-  static void validateCategory(int category_id);
 
  public:
   Item(std::string name, std::string description, int category_id, double price);

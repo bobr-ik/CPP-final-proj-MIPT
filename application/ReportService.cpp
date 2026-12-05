@@ -1,15 +1,20 @@
 #include "ReportService.h"
 
+#include <algorithm>
 #include <stdexcept>
+
+#include "ReportService.h"
 
 int64_t ReportService::getTotalRevenue() const {
   int64_t revenue = 0;
 
-  for (const Order& order : order_repository_.getAll()) {
+  auto orders = order_repository_.getAll();
+
+  std::for_each(orders.begin(), orders.end(), [&revenue](const Order& order) {
     if (order.getOrderStatus() == OrderStatus::PAID) {
       revenue += order.getTotalPrice();
     }
-  }
+  });
 
   return revenue;
 }
@@ -24,18 +29,19 @@ int ReportService::getItemsSoldCount(int item_id) const {
   }
 
   int count = 0;
+  std::for_each(order_repository_.getAll().begin(), order_repository_.getAll().end(),
+                [&count, item_id](const Order& order) {
+                  if (order.getOrderStatus() != OrderStatus::PAID) {
+                    return;
+                  }
 
-  for (const Order& order : order_repository_.getAll()) {
-    if (order.getOrderStatus() != OrderStatus::PAID) {
-      continue;
-    }
-
-    for (const OrderItem& item : order.getItems()) {
-      if (item.item_id == item_id) {
-        count += item.quantity;
-      }
-    }
-  }
+                  std::for_each(order.getItems().begin(), order.getItems().end(),
+                                [&count, item_id](const OrderItem& item) {
+                                  if (item.item_id == item_id) {
+                                    count += item.quantity;
+                                  }
+                                });
+                });
 
   return count;
 }

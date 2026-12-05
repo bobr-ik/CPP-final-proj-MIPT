@@ -1,0 +1,60 @@
+
+#include <exception>
+#include <iostream>
+
+#include "ui/ConsoleUI.h"
+
+#include "infrastructure/InMemoryUserRepository.h"
+#include "infrastructure/InMemoryItemRepository.h"
+#include "infrastructure/InMemoryCategoryRepository.h"
+#include "infrastructure/InMemoryCartRepository.h"
+#include "infrastructure/InMemoryOrderRepository.h"
+#include "infrastructure/InMemoryDiscountRepository.h"
+
+#include "application/AuthService.h"
+#include "application/AdminService.h"
+#include "application/CartService.h"
+#include "application/OrderService.h"
+
+int main() {
+  try {
+    InMemoryUserRepository user_repository;
+    InMemoryItemRepository item_repository;
+    InMemoryCategoryRepository category_repository;
+    InMemoryCartRepository cart_repository;
+    InMemoryOrderRepository order_repository;
+    InMemoryDiscountRepository discount_repository;
+
+    AuthService auth_service(user_repository);
+
+    AdminService admin_service(
+        item_repository,
+        category_repository,
+        discount_repository);
+
+    CartService cart_service(
+        cart_repository,
+        item_repository);
+
+    OrderService order_service(
+        cart_repository,
+        item_repository,
+        order_repository,
+        discount_repository);
+
+    ConsoleUI ui(
+        auth_service,
+        admin_service,
+        cart_service,
+        order_service,
+        item_repository);
+
+    ui.run();
+
+  } catch (const std::exception& e) {
+    std::cerr << "Fatal error: " << e.what() << '\n';
+    return 1;
+  }
+
+  return 0;
+}

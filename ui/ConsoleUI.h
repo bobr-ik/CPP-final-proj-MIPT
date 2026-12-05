@@ -1,0 +1,63 @@
+#pragma once
+
+#include <functional>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "../application/AdminService.h"
+#include "../application/AuthService.h"
+#include "../application/CartService.h"
+#include "../application/OrderService.h"
+
+class ConsoleUI {
+ private:
+  AuthService& auth_service_;
+  AdminService& admin_service_;
+  CartService& cart_service_;
+  OrderService& order_service_;
+  IItemRepository& item_repository_;
+
+  bool running_ = true;
+
+  std::optional<User> current_user_;
+
+  struct Command {
+    int id;
+    std::string name;
+    std::function<void()> handler;
+  };
+
+  void runMenu(const std::string& title, const std::vector<Command>& commands);
+
+  void runGuestMenu();
+  void runCustomerMenu();
+  void runAdminMenu();
+
+  // Авторизация
+  void login();
+  void registerUser();
+  void logout();
+
+  // Покупатель
+  void browseItems();
+  void viewCart();
+  void viewOrders();
+
+  // Администратор
+  void addItem();
+  void removeItem();
+  void updateItem();
+  void addCategory();
+  void removeCategory();
+
+ public:
+  ConsoleUI(
+    AuthService& auth_service,
+    AdminService& admin_service,
+    CartService& cart_service,
+    OrderService& order_service,
+    IItemRepository& item_repository);
+
+  void run();
+};

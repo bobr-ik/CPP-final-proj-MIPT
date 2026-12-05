@@ -2,21 +2,15 @@
 #include <string>
 #include <vector>
 
-enum class OrderStatus {
-  CREATED,
-  PAID,
-  CANCELLED
-};
+enum class OrderStatus { CREATED, PAID, CANCELLED };
 
 struct OrderItem {
   int item_id;
   std::string item_name;
   int quantity;
-  int price_at_purchase; // копейки
+  int price_at_purchase;  // копейки
 
-  int getTotalPrice() const {
-    return quantity * price_at_purchase;
-  }
+  int getTotalPrice() const { return quantity * price_at_purchase; }
 };
 
 class Order {
@@ -42,5 +36,4 @@ class Order {
 
   void pay();
   void cancel();
-  
 };

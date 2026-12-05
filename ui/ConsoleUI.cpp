@@ -38,12 +38,13 @@ std::string readString(const std::string& prompt) {
 
 ConsoleUI::ConsoleUI(AuthService& auth_service, AdminService& admin_service,
                      CartService& cart_service, OrderService& order_service,
-                     IItemRepository& item_repository)
+                     ReportService& report_service, IItemRepository& item_repository)
     : auth_service_(auth_service),
       admin_service_(admin_service),
       cart_service_(cart_service),
       order_service_(order_service),
-      item_repository_(item_repository) {}
+      item_repository_(item_repository),
+      report_service_(report_service) {}
 
 void ConsoleUI::run() {
   running_ = true;
@@ -97,10 +98,10 @@ void ConsoleUI::runMenu(const std::string& title, const std::vector<Command>& co
 void ConsoleUI::runGuestMenu() {
   runMenu("GUEST", {
                        {1, "Login", [this] { login(); }},
-                       {2, "Browse items", [this] { browseItems(); }},
+                       {2, "Register", [this] { registerUser(); }},
+                       {3, "Browse items", [this] { browseItems(); }},
                    });
 }
-
 void ConsoleUI::runCustomerMenu() {
   runMenu("CUSTOMER", {
                           {1, "Browse items", [this] { browseItems(); }},
@@ -118,8 +119,31 @@ void ConsoleUI::runAdminMenu() {
                        {4, "Update item", [this] { updateItem(); }},
                        {5, "Add category", [this] { addCategory(); }},
                        {6, "Remove category", [this] { removeCategory(); }},
-                       {7, "Logout", [this] { logout(); }},
+                       {7, "Manage discounts", [this] { runDiscountMenu(); }},
+                       {8, "Reports", [this] { runReportMenu(); }},
+                       {9, "Logout", [this] { logout(); }},
                    });
+}
+
+void ConsoleUI::runDiscountMenu() {
+  runMenu("DISCOUNTS", {
+                           {1, "Browse discounts", [this] { browseDiscounts(); }},
+                           {2, "Add item discount", [this] { addItemDiscount(); }},
+                           {3, "Add category discount", [this] { addCategoryDiscount(); }},
+                           {4, "Add global discount", [this] { addGlobalDiscount(); }},
+                           {5, "Remove discount", [this] { removeDiscount(); }},
+                           {6, "Back", [this] {}},
+                       });
+}
+
+void ConsoleUI::runReportMenu() {
+  runMenu("REPORTS", {
+                         {1, "Total revenue", [this] { showTotalRevenue(); }},
+                         {2, "Total orders count", [this] { showTotalOrdersCount(); }},
+                         {3, "Items sold count", [this] { showItemsSoldCount(); }},
+                         {4, "Category sales count", [this] { showCategorySalesCount(); }},
+                         {5, "Back", [this] {}},
+                     });
 }
 
 // ==================== AUTH ====================
@@ -140,6 +164,23 @@ void ConsoleUI::login() {
 void ConsoleUI::logout() {
   current_user_.reset();
   std::cout << "Logged out\n";
+}
+
+void ConsoleUI::registerUser() {
+  std::string login;
+  std::string password;
+
+  std::cout << "Login: ";
+  std::cin >> login;
+
+  std::cout << "Password: ";
+  std::cin >> password;
+
+  User user = auth_service_.registerUser(login, password);
+
+  current_user_ = user;
+
+  std::cout << "Registration successful!\n";
 }
 
 // ==================== ITEMS ====================
@@ -363,4 +404,137 @@ void ConsoleUI::removeCategory() {
   admin_service_.removeCategory(category_id);
 
   std::cout << "Category removed\n";
+}
+
+void ConsoleUI::addItemDiscount() {
+  std::string promo;
+  int item_id;
+  int usage_limit;
+  int discount_percent;
+
+  std::cout << "Promo code: ";
+  std::cin >> promo;
+
+  std::cout << "Item ID: ";
+  std::cin >> item_id;
+
+  std::cout << "Usage limit: ";
+  std::cin >> usage_limit;
+
+  std::cout << "Discount percent: ";
+  std::cin >> discount_percent;
+
+  int id = admin_service_.addItemDiscount(promo, item_id, usage_limit, discount_percent);
+
+  std::cout << "Discount created. ID: " << id << '\n';
+}
+
+void ConsoleUI::addCategoryDiscount() {
+  std::string promo;
+  int category_id;
+  int usage_limit;
+  int discount_percent;
+
+  std::cout << "Promo code: ";
+  std::cin >> promo;
+
+  std::cout << "Category ID: ";
+  std::cin >> category_id;
+
+  std::cout << "Usage limit: ";
+  std::cin >> usage_limit;
+
+  std::cout << "Discount percent: ";
+  std::cin >> discount_percent;
+
+  int id = admin_service_.addCategoryDiscount(promo, category_id, usage_limit, discount_percent);
+
+  std::cout << "Discount created. ID: " << id << '\n';
+}
+
+void ConsoleUI::addGlobalDiscount() {
+  std::string promo;
+  int usage_limit;
+  int discount_percent;
+
+  std::cout << "Promo code: ";
+  std::cin >> promo;
+
+  std::cout << "Usage limit: ";
+  std::cin >> usage_limit;
+
+  std::cout << "Discount percent: ";
+  std::cin >> discount_percent;
+
+  int id = admin_service_.addGlobalDiscount(promo, usage_limit, discount_percent);
+
+  std::cout << "Discount created. ID: " << id << '\n';
+}
+
+void ConsoleUI::removeDiscount() {
+  int discount_id;
+
+  std::cout << "Discount ID: ";
+  std::cin >> discount_id;
+
+  admin_service_.removeDiscount(discount_id);
+
+  std::cout << "Discount removed.\n";
+}
+
+void ConsoleUI::browseDiscounts() {
+  auto discounts = admin_service_.getAllDiscounts();
+
+  if (discounts.empty()) {
+    std::cout << "No discounts available.\n";
+    return;
+  }
+
+  for (const auto& discount : discounts) {
+    std::cout << "-------------------------\n";
+    std::cout << "ID: " << discount->getId() << '\n';
+    std::cout << "Type: " << discount->getType() << '\n';
+    std::cout << "Promo: " << discount->getPromo() << '\n';
+    std::cout << "Discount: " << discount->getDiscountPercent() << "%\n";
+    std::cout << "Usage: " << discount->getUsageCount() << "/" << discount->getUsageLimit() << '\n';
+  }
+
+  std::cout << "-------------------------\n";
+}
+
+void ConsoleUI::showTotalRevenue() {
+  int64_t revenue = report_service_.getTotalRevenue();
+
+  std::cout << "Total revenue: "
+            << revenue / 100 << "."
+            << (revenue % 100 < 10 ? "0" : "")
+            << revenue % 100 << " RUB\n";
+}
+
+void ConsoleUI::showTotalOrdersCount() {
+  int count = report_service_.getTotalOrdersCount();
+
+  std::cout << "Total orders: " << count << '\n';
+}
+
+void ConsoleUI::showItemsSoldCount() {
+  int item_id;
+
+  std::cout << "Item ID: ";
+  std::cin >> item_id;
+
+  int count = report_service_.getItemsSoldCount(item_id);
+
+  std::cout << "Items sold: " << count << '\n';
+}
+
+void ConsoleUI::showCategorySalesCount() {
+  int category_id;
+
+  std::cout << "Category ID: ";
+  std::cin >> category_id;
+
+  int count = report_service_.getCategorySalesCount(category_id);
+
+  std::cout << "Category sales: " << count << '\n';
 }

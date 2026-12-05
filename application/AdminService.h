@@ -29,6 +29,8 @@ class AdminService {
   int addCategory(const std::string& name);
   void removeCategory(int category_id);
 
+  std::vector<std::shared_ptr<IDiscount>> getAllDiscounts() const;
+
   int addItemDiscount(const std::string& promo, int item_id, int usage_limit, int discount_percent);
 
   int addCategoryDiscount(const std::string& promo, int category_id, int usage_limit,
@@ -37,4 +39,5 @@ class AdminService {
   int addGlobalDiscount(const std::string& promo, int usage_limit, int discount_percent);
 
   void removeDiscount(int discount_id);
+
 };

@@ -15,13 +15,7 @@ int64_t ReportService::getTotalRevenue() const {
 }
 
 int ReportService::getTotalOrdersCount() const {
-  int count = 0;
-
-  for (const Order& order : order_repository_.getAll()) {
-    ++count;
-  }
-
-  return count;
+  return static_cast<int>(order_repository_.getAll().size());
 }
 
 int ReportService::getItemsSoldCount(int item_id) const {

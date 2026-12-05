@@ -32,7 +32,12 @@ int main() {
     OrderService order_service(cart_repository, item_repository, order_repository,
                                discount_repository);
 
-    ConsoleUI ui(auth_service, admin_service, cart_service, order_service, item_repository);
+    ReportService report_service(
+    order_repository,
+    item_repository,
+    category_repository);
+
+    ConsoleUI ui(auth_service, admin_service, cart_service, order_service, report_service, item_repository);
 
     ui.run();
 

@@ -4,7 +4,7 @@
 #include <stdexcept>
 #include <utility>
 
-#include "ServerUtils.cpp"
+#include "ServerUtils.h"
 
 int OrderService::createOrder(int user_id) {
   std::optional<Cart> cart = cart_repository_.getByUserId(user_id);

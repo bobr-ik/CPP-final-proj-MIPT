@@ -19,7 +19,7 @@ void ConsoleUI::viewCart() {
   for (const auto& cart_item : cart.getItems()) {
     std::cout << "Item ID: " << cart_item.item_id << ", quantity: " << cart_item.quantity;
 
-    auto item = item_repository_.getById(cart_item.item_id);
+    auto item = item_service_.getItemById(cart_item.item_id);
 
     if (item) {
       std::cout << ", name: " << item->getName() << ", price: ";

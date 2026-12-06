@@ -12,8 +12,8 @@ void Item::validateName(const std::string& name) {
     throw std::invalid_argument("Name cannot be empty");
   }
 
-  if (name.size() < 3 || name.size() > 32) {
-    throw std::invalid_argument("Name must contain 3-32 characters");
+  if (name.size() < 3 || name.size() > 64) {
+    throw std::invalid_argument("Name must contain 3-64 characters");
   }
 }
 

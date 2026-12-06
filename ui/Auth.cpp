@@ -48,7 +48,7 @@ void ConsoleUI::registerUser() {
 // ==================== ITEMS ====================
 
 void ConsoleUI::browseItems() {
-  auto items = item_repository_.getAll();
+  auto items = item_service_.getAllItems();
 
   if (items.empty()) {
     std::cout << "No items available\n";

@@ -3,6 +3,9 @@
 #include <iostream>
 
 #include "AI/AIService.h"
+#include "AI/GigaChatClient.h"
+#include "application/CategoryService.h"
+#include "application/ItemService.h"
 #include "application/AdminService.h"
 #include "application/AuthService.h"
 #include "application/CartService.h"
@@ -13,10 +16,8 @@
 #include "infrastructure/InMemoryItemRepository.h"
 #include "infrastructure/InMemoryOrderRepository.h"
 #include "infrastructure/InMemoryUserRepository.h"
-#include "ui/ConsoleUI.h"
-#include "AI/GigaChatClient.h"
 #include "mock/MockData.h"
-
+#include "ui/ConsoleUI.h"
 
 int main() {
   try {
@@ -26,8 +27,11 @@ int main() {
     InMemoryCartRepository cart_repository;
     InMemoryOrderRepository order_repository;
     InMemoryDiscountRepository discount_repository;
-    GigaChatClient gigachat("MmI5M2YzNTgtNWRlNC00NWU1LTgwNDktZjNhMGI2MGVlYTIwOjczMmVmZTBhLTY5OTMtNDZjNC1iY2U0LWRlYzY3MDhjYTE1MA==");  //  P.s. Знаю, что это харам, нужно все в переменные окружения выносить, никогда не публиковать открытые ключи, но это учебны проект, так что не злитесь
-    
+    GigaChatClient gigachat(
+        "MmI5M2YzNTgtNWRlNC00NWU1LTgwNDktZjNhMGI2MGVlYTIwOjczMmVmZTBhLTY5OTMtNDZjNC1iY2U0LWRlYzY3MD"
+        "hjYTE1MA==");  //  P.s. Знаю, что это харам, нужно все в переменные окружения выносить,
+                        //  никогда не публиковать открытые ключи, но это учебны проект, так что не
+                        //  злитесь
 
     AuthService auth_service(user_repository);
 
@@ -42,14 +46,17 @@ int main() {
 
     AIService ai_service(gigachat);
 
+    ItemService item_service(item_repository);
+
+    CategoryService category_service(category_repository);
+
     User admin("admin", "admin1234", Role::ADMIN);
     user_repository.save(admin);
 
     mockData(admin_service);
 
-    
-
-    ConsoleUI ui(auth_service, admin_service, cart_service, order_service, report_service, ai_service, item_repository);
+    ConsoleUI ui(auth_service, admin_service, cart_service, order_service, report_service,
+                 ai_service, item_service, category_service);
 
     ui.run();
 

@@ -5,12 +5,14 @@
 #include <string>
 #include <vector>
 
+#include "../AI/AIService.h"
 #include "../application/AdminService.h"
 #include "../application/AuthService.h"
 #include "../application/CartService.h"
+#include "../application/CategoryService.h"
+#include "../application/ItemService.h"
 #include "../application/OrderService.h"
 #include "../application/ReportService.h"
-#include "../AI/AIService.h"
 
 class ConsoleUI {
  private:
@@ -20,7 +22,8 @@ class ConsoleUI {
   OrderService& order_service_;
   ReportService& report_service_;
   AIService& ai_service_;
-  IItemRepository& item_repository_;
+  ItemService& item_service_;
+  CategoryService& category_service_;
 
   bool running_ = true;
   bool menu_changed_ = false;
@@ -56,6 +59,7 @@ class ConsoleUI {
   void updateItem();
   void addCategory();
   void removeCategory();
+  void browseCategories();
 
   void runDiscountMenu();
 
@@ -75,14 +79,15 @@ class ConsoleUI {
  public:
   ConsoleUI(AuthService& auth_service, AdminService& admin_service, CartService& cart_service,
             OrderService& order_service, ReportService& report_service, AIService& ai_service,
-            IItemRepository& item_repository)
+            ItemService& item_service, CategoryService& category_service)
       : auth_service_(auth_service),
         admin_service_(admin_service),
         cart_service_(cart_service),
         order_service_(order_service),
         report_service_(report_service),
         ai_service_(ai_service),
-        item_repository_(item_repository) {}
+        item_service_(item_service),
+        category_service_(category_service) {}
 
   void run();
 };

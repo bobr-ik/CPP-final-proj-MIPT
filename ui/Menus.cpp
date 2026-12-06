@@ -23,11 +23,12 @@ void ConsoleUI::runAdminMenu() {
                        {2, "Add item", [this] { addItem(); }},
                        {3, "Remove item", [this] { removeItem(); }},
                        {4, "Update item", [this] { updateItem(); }},
-                       {5, "Add category", [this] { addCategory(); }},
-                       {6, "Remove category", [this] { removeCategory(); }},
-                       {7, "Manage discounts", [this] { runDiscountMenu(); }},
-                       {8, "Reports", [this] { runReportMenu(); }},
-                       {9, "Logout", [this] { logout(); }},
+                       {5, "Browse categories", [this] { browseCategories(); }},
+                       {6, "Add category", [this] { addCategory(); }},
+                       {7, "Remove category", [this] { removeCategory(); }},
+                       {8, "Manage discounts", [this] { runDiscountMenu(); }},
+                       {9, "Reports", [this] { runReportMenu(); }},
+                       {10, "Logout", [this] { logout(); }},
                    });
 }
 

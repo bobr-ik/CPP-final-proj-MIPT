@@ -6,7 +6,13 @@
 void ConsoleUI::addItem() {
   int category_id = readInt("Category ID: ");
   std::string name = readString("Name: ");
-  std::string description = readString("Description: ");
+  std::string description = readString("Description (write AUTO to generate by AI): ");
+
+  if (description == "AUTO") {
+    description = ai_service_.getDecriptionByName(name);
+  }
+  std::cout << "Generated description: " << description << '\n';
+
   int64_t price = readInt("Price in kopecks: ");
 
   int item_id = admin_service_.addItem(category_id, name, description, price);

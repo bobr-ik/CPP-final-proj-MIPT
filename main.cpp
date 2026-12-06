@@ -2,6 +2,7 @@
 #include <exception>
 #include <iostream>
 
+#include "AI/AIService.h"
 #include "application/AdminService.h"
 #include "application/AuthService.h"
 #include "application/CartService.h"
@@ -13,6 +14,7 @@
 #include "infrastructure/InMemoryOrderRepository.h"
 #include "infrastructure/InMemoryUserRepository.h"
 #include "ui/ConsoleUI.h"
+#include "AI/GigaChatClient.h"
 #include "mock/MockData.h"
 
 
@@ -24,6 +26,8 @@ int main() {
     InMemoryCartRepository cart_repository;
     InMemoryOrderRepository order_repository;
     InMemoryDiscountRepository discount_repository;
+    GigaChatClient gigachat("MmI5M2YzNTgtNWRlNC00NWU1LTgwNDktZjNhMGI2MGVlYTIwOjczMmVmZTBhLTY5OTMtNDZjNC1iY2U0LWRlYzY3MDhjYTE1MA==");  //  P.s. Знаю, что это харам, нужно все в переменные окружения выносить, никогда не публиковать открытые ключи, но это учебны проект, так что не злитесь
+    
 
     AuthService auth_service(user_repository);
 
@@ -36,13 +40,16 @@ int main() {
 
     ReportService report_service(order_repository, item_repository, category_repository);
 
+    AIService ai_service(gigachat);
+
     User admin("admin", "admin1234", Role::ADMIN);
     user_repository.save(admin);
 
     mockData(admin_service);
+
     
 
-    ConsoleUI ui(auth_service, admin_service, cart_service, order_service, report_service, item_repository);
+    ConsoleUI ui(auth_service, admin_service, cart_service, order_service, report_service, ai_service, item_repository);
 
     ui.run();
 

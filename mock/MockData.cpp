@@ -17,7 +17,7 @@ void mockData(AdminService& admin_service) {
       electronics_id, "Gaming Mouse",
       "Wireless gaming mouse", 449000);
 
-  int headphones_id = admin_service.addItem(
+  admin_service.addItem(
       electronics_id, "Headphones",
       "Wireless noise cancelling headphones", 699000);
 

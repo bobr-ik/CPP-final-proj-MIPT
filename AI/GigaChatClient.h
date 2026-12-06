@@ -4,7 +4,9 @@
 #include <string>
 #include <vector>
 
-class GigaChatClient {
+#include "IAIapi.h"
+
+class GigaChatClient : public IAIapi {
  private:
   std::string authorization_key_;
   std::string model_;
@@ -39,7 +41,5 @@ class GigaChatClient {
       const std::string& model = "GigaChat-2",
       const std::string& ca_bundle = "");
 
-  std::string sendMessage(const std::string& message);
-
-  std::string GetDescriptionByName(const std::string& name);
+  std::string sendMessage(const std::string& message) override;
 };

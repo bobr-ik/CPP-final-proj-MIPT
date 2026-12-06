@@ -217,10 +217,3 @@ std::string GigaChatClient::sendMessage(const std::string& message) {
     throw std::runtime_error("Unexpected GigaChat response format: " + std::string(e.what()));
   }
 }
-
-std::string GigaChatClient::GetDescriptionByName(const std::string& name) {
-  return sendMessage(
-      "Напиши короткое описание для товара (не больше 100 символов) в интернет-магазине. Учти "
-      "название товара: " +
-      name + " можно сразу начинать с описания, без упоминания товара");
-}

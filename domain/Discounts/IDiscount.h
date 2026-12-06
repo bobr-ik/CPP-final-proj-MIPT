@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cstdint>
-
 #include "../Order.h"
 
 class IDiscount {

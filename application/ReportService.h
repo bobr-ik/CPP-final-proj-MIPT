@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cstdint>
-#include <vector>
 
 #include "../domain/repository/ICategoryRepository.h"
 #include "../domain/repository/IItemRepository.h"
